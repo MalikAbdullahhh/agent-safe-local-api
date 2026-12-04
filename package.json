@@ -1,0 +1,10 @@
+{
+  "name": "agent-safe-local-api",
+  "version": "1.0.0",
+  "description": "A local API that AI agents can control through MCP, with a test for every guard: loopback only, DNS-rebinding and Origin checks, scoped keys, allow-list, per-key rate limits.",
+  "type": "module",
+  "scripts": { "test": "node --test" },
+  "author": "Abdullah Malik (https://abdullahmalik.work)",
+  "license": "MIT",
+  "engines": { "node": ">=20" }
+}
