@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local API Security Demo: Try to Get Past an MCP Server's Guards</title>
+<meta name="description" content="Send a DNS rebinding request, a stolen token or a runaway agent at a local API built for AI agents, and see which guard stops it. Real code, open source.">
+<meta name="author" content="Abdullah Malik">
+<meta name="theme-color" content="#17181B">
+<link rel="canonical" href="https://localapi.abdullahmalik.work/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Can you get past the door?">
+<meta property="og:description" content="Attack a local API built for AI agents and see which guard stops you. Real code, open source.">
+<meta property="og:url" content="https://localapi.abdullahmalik.work/">
+<meta property="og:image" content="https://localapi.abdullahmalik.work/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Figtree:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top wrap">
+  <span class="plate" aria-label="Port 47821">47821</span>
+  <a href="https://github.com/MalikAbdullahhh/agent-safe-local-api">Source on GitHub</a>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Can you get past the door?</h1>
+    <p>Some desktop apps run a small API on your own computer so AI agents can control them. Any web page you open can try to call it too. Pick a visitor, or write your own request, and see which guard stops it.</p>
+  </section>
+
+  <div class="stage">
+    <form id="form" class="panel">
+      <fieldset class="visitors">
+        <legend>Who's knocking?</legend>
+        <div id="presets"></div>
+      </fieldset>
+
+      <fieldset class="fields">
+        <legend>The request</legend>
+        <label>Host <input name="host" maxlength="80" autocomplete="off" spellcheck="false"></label>
+        <label>Origin <input name="origin" maxlength="80" placeholder="not sent" autocomplete="off" spellcheck="false"></label>
+        <label>Key <select name="key"><option value="none">No key</option><option value="wrong">Wrong key</option><option value="read">Read-only key</option><option value="act">Key that can act</option></select></label>
+        <label>Key sent in <select name="place"><option value="header">Authorization header</option><option value="url">URL (?token=)</option></select></label>
+        <label>Action <input name="action" maxlength="40" list="actions" autocomplete="off" spellcheck="false"></label>
+        <datalist id="actions"><option value="items.list"><option value="items.approve"><option value="items.delete"><option value="constructor"></datalist>
+        <label>Times in a minute <input name="times" type="number" min="1" max="25"></label>
+        <label class="check"><input name="big" type="checkbox"> Send a 1.1 MB body</label>
+      </fieldset>
+
+      <pre id="raw" tabindex="0" aria-label="The request as sent"></pre>
+      <button id="go" type="submit">Knock</button>
+    </form>
+
+    <section class="notice" aria-labelledby="policy">
+      <h2 id="policy">Door <em>policy</em></h2>
+      <ol id="guards"></ol>
+      <div id="verdict" role="status" aria-live="polite"><p>Nobody has knocked yet.</p></div>
+    </section>
+  </div>
+
+  <section class="more">
+    <div>
+      <h2>What's real here</h2>
+      <p>Your request goes through the same <a href="https://github.com/MalikAbdullahhh/agent-safe-local-api/blob/master/server.mjs"><code>server.mjs</code></a> that's in the repo. Keys are made fresh for each try and nothing is saved. The rate limit is set to 20 requests a minute.</p>
+      <p>One difference: this copy runs on Cloudflare so you can reach it. On your computer it listens on <code>127.0.0.1</code> only, so other machines can't connect at all.</p>
+    </div>
+    <div>
+      <h2>Guards you can't try here</h2>
+      <ul>
+        <li><b>Loopback only.</b> Other machines on your Wi-Fi can't connect.</li>
+        <li><b>The key stays in a private file.</b> It never goes into an agent's settings.</li>
+        <li><b>Agents start read-only.</b> The MCP server only lists tools the key may run.</li>
+        <li><b>Other people's text is marked as data.</b> This lowers the risk of prompt injection.</li>
+        <li><b>Signed webhooks.</b> There's no default secret to guess.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What it doesn't stop</h2>
+      <p>Other programs running as you. Anything that can read your files can read the key. That's the normal limit for a local API.</p>
+      <p><a class="cta" href="https://github.com/MalikAbdullahhh/agent-safe-local-api">Get the code and its 16 tests</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Built by <a href="https://abdullahmalik.work">Abdullah Malik</a> at <a href="https://www.fluxwright.co">Fluxwright</a>. Also try <a href="https://breakmyagent.abdullahmalik.work">Break My Agent</a>.</p>
+</footer>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "agent-safe-local-api-demo",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "ratelimits": [{ "name": "RL", "namespace_id": "4290", "simple": { "limit": 40, "period": 60 } }],
+  "routes": [{ "pattern": "localapi.abdullahmalik.work", "custom_domain": true }]
+}

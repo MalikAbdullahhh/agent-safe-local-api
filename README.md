@@ -6,6 +6,8 @@ A safe local API for AI agents: a minimal, dependency-free MCP server example an
 
 A desktop app that AI agents can control (through MCP), with the guards that keep everyone else out. No dependencies: one server file, one MCP bridge, and a test for every guard.
 
+**Live demo:** [localapi.abdullahmalik.work](https://localapi.abdullahmalik.work). Send it a DNS-rebinding request, a stolen key or a runaway agent and see which guard stops it.
+
 ## Features
 
 - Local API that listens on `127.0.0.1` only and checks the `Host` header against DNS rebinding
@@ -47,6 +49,7 @@ node --test        # 16 tests, one per guard
 - [server.mjs](server.mjs): the local API. The guards are numbered in comments to match the table.
 - [mcp.mjs](mcp.mjs): a minimal MCP server over stdio. Set `LOCAL_API_SCOPE=act` to give an agent acting tools; read-only is the default.
 - [test/local-api.test.mjs](test/local-api.test.mjs): raw HTTP requests, so the tests control every header, including a forged `Host` and `Origin`. The MCP tests start the real bridge and call both tools over stdio.
+- [demo/](demo): the live demo, a Cloudflare Worker that runs `server.mjs` unchanged. You don't need it to use the API.
 
 ## Limits
 
