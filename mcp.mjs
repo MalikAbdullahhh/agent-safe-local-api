@@ -11,9 +11,10 @@ const conn = process.env.LOCAL_API_FILE ? JSON.parse(readFileSync(process.env.LO
 const scope = process.env.LOCAL_API_SCOPE === 'act' ? 'act' : 'read' // must be asked for explicitly
 
 // the tools, with the scope each needs. Keep them narrow: one job each.
+// The annotations are hints so the host can warn the user before a call. They are not a guard: the API checks every request itself.
 export const TOOLS = [
-  { name: 'list_items', scope: 'read', description: 'List items in the library.', inputSchema: { type: 'object', properties: {} }, action: 'items.list' },
-  { name: 'approve_item', scope: 'act', description: 'Approve one item by id.', inputSchema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] }, action: 'items.approve' }
+  { name: 'list_items', scope: 'read', description: 'List items in the library.', inputSchema: { type: 'object', properties: {} }, annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }, action: 'items.list' },
+  { name: 'approve_item', scope: 'act', description: 'Approve one item by id.', inputSchema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] }, annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false }, action: 'items.approve' }
 ]
 export const visibleTools = (s) => TOOLS.filter((t) => s === 'act' || t.scope === 'read')
 
@@ -30,7 +31,7 @@ async function call(action, args) {
 const out = (m) => process.stdout.write(JSON.stringify(m) + '\n')
 async function handle({ id, method, params }) {
   if (method === 'initialize') return out({ jsonrpc: '2.0', id, result: { protocolVersion: params?.protocolVersion ?? '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'local-api', version: '1.0.0' } } })
-  if (method === 'tools/list') return out({ jsonrpc: '2.0', id, result: { tools: visibleTools(scope).map(({ name, description, inputSchema }) => ({ name, description, inputSchema })) } })
+  if (method === 'tools/list') return out({ jsonrpc: '2.0', id, result: { tools: visibleTools(scope).map(({ name, description, inputSchema, annotations }) => ({ name, description, inputSchema, annotations })) } })
   if (method === 'tools/call') {
     const t = visibleTools(scope).find((x) => x.name === params?.name)
     if (!t) return out({ jsonrpc: '2.0', id, error: { code: -32602, message: `Unknown tool ${params?.name}` } })

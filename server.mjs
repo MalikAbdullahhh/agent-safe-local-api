@@ -1,5 +1,5 @@
 // A local HTTP API that AI agents (through MCP), scripts and plugins can call, with the guards a desktop app needs.
-// No dependencies. Each guard is numbered to match the checklist in README.md, and test.mjs proves each one.
+// No dependencies. Each guard is numbered to match the checklist in README.md, and test/local-api.test.mjs proves each one.
 import { createServer } from 'node:http'
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
 import { writeFileSync, chmodSync } from 'node:fs'

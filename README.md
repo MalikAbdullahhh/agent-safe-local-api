@@ -1,5 +1,7 @@
 # Agent-safe local API: an MCP server example with guardrails for AI agents
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/malikabdullahhh-agent-safe-local-api-jnup8h?v=afab43c473a3b5483d16f49c32723b0d)](https://m8ven.ai/mcp/malikabdullahhh-agent-safe-local-api-jnup8h?s=readme)
+
 A safe local API for AI agents: a minimal, dependency-free MCP server example and local HTTP API with MCP guardrails (loopback only, DNS-rebinding and Origin checks, scoped keys, an action allow-list, per-key rate limits), and a test for every guard. Built by [Abdullah Malik](https://abdullahmalik.work) at [Fluxwright](https://www.fluxwright.co).
 
 A desktop app that AI agents can control (through MCP), with the guards that keep everyone else out. No dependencies: one server file, one MCP bridge, and a test for every guard.
@@ -11,6 +13,7 @@ A desktop app that AI agents can control (through MCP), with the guards that kee
 - Bearer token in the `Authorization` header only, compared in constant time
 - Scoped keys (**read** or **can act**), an allow-list of actions, per-key rate limits and a 1 MB body cap
 - Minimal MCP server over stdio that starts read-only and lists only the tools the key may run
+- Tool annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) on every tool, so the host can warn before a call
 - Text written by other people is returned to the model marked as data, not instructions (prompt-injection hygiene)
 - Signed webhooks with a user-set secret, and errors without paths or stack traces
 - 16 tests with raw HTTP requests, one per guard (`node --test`), Node.js 20+, zero dependencies
@@ -43,7 +46,7 @@ node --test        # 16 tests, one per guard
 
 - [server.mjs](server.mjs): the local API. The guards are numbered in comments to match the table.
 - [mcp.mjs](mcp.mjs): a minimal MCP server over stdio. Set `LOCAL_API_SCOPE=act` to give an agent acting tools; read-only is the default.
-- [test.mjs](test.mjs): raw HTTP requests, so the tests control every header, including a forged `Host` and `Origin`.
+- [test/local-api.test.mjs](test/local-api.test.mjs): raw HTTP requests, so the tests control every header, including a forged `Host` and `Origin`. The MCP tests start the real bridge and call both tools over stdio.
 
 ## Limits
 
